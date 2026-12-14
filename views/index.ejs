@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 일기장</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="border-shadow">
+    <div class="container ">
+      <nav>
+        <a href="/"><i class="fa-solid fa-book"></i> My Diary</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /Header -->
+
+  <!-- Main -->
+  <main id="site-main">
+    <div class="button-box">
+      <a href="/diaries/add" class="btn btn-light"><i class="fa-solid fa-pen"></i>일기 쓰기</a>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>날짜</th>
+          <th>제목</th>
+          <th>&nbsp;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (diaries.length === 0) { %>
+        <tr>
+          <td colspan="3" class="empty">아직 쓴 일기가 없습니다. 첫 일기를 써 보세요.</td>
+        </tr>
+        <% } %>
+        <% diaries.forEach(data => {%>
+        <tr>
+          <td class="date"><%= data.date %></td>
+          <td><a href="/diaries/<%=data.id%>"><%= data.title %></a></td>
+          <td class="actions">
+            <a href="/diaries/<%=data.id%>/edit" class="btn update" title="수정">
+              <i class="fas fa-pencil-alt"></i>
+            </a>
+            <form action="/diaries/<%=data.id%>?_method=DELETE" method="POST" style="display: inline;" onsubmit="return confirm('이 일기를 삭제할까요?');">
+              <button type="submit" class="btn delete" title="삭제">
+                <i class="fas fa-times"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <!-- /Main -->
+
+</body>
+</html>
